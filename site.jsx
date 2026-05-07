@@ -367,10 +367,7 @@ function Offerings({ onBook }) {
       <div className="offer-grid">
         {CONTENT.offerings.map((o, i) => (
           <div key={i} className={`offer${o.featured ? ' featured' : ''}`}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
-              <div className="eyebrow offer-tag">{o.tag}</div>
-              <div style={{ fontFamily: T.serif, fontSize: 26, color: T.accentInk }}>{o.price}</div>
-            </div>
+            <div className="eyebrow offer-tag">{o.tag}</div>
             <div style={{ fontFamily: T.serif, fontSize: 30, lineHeight: 1.1, letterSpacing: '-0.01em' }}>{o.name}</div>
             <div className="eyebrow" style={{ color: T.inkFaint }}>{o.len}</div>
             <div style={{ fontSize: 15.5, lineHeight: 1.6, color: T.inkSoft }}>{o.note}</div>

@@ -71,7 +71,6 @@ const CONTENT = {
       tag: 'Single session',
       name: '1-1 coaching session',
       len: '90 minutes',
-      price: '$300',
       note: 'A focused single session for a stuck place, a hard decision, or the conversation you keep avoiding.',
       bullets: [
         'In person in San Francisco or on Zoom',
@@ -83,7 +82,6 @@ const CONTENT = {
       tag: 'Six-month container',
       name: 'Coherence container',
       len: '6 months · weekly',
-      price: '$6,000',
       note: 'Sustained one-on-one work for people ready to rewire patterns at the root and stay there long enough for the new wiring to hold.',
       bullets: [
         'Weekly 1-1 sessions',
@@ -96,7 +94,6 @@ const CONTENT = {
       tag: 'Couples crisis reset',
       name: '2-hour couples reset',
       len: '2 hours · same-day available',
-      price: 'Inquire',
       note: 'High-heat support for couples stuck in the same fight. You leave with deeper understanding, one clear decision, and momentum.',
       bullets: [
         'Structured turns and clean language mirrors',
@@ -108,7 +105,6 @@ const CONTENT = {
       tag: 'Couples coaching',
       name: 'Couples coaching',
       len: 'Ongoing',
-      price: 'Inquire',
       note: 'Crucial conversations, authentic relating, and breathwork as a steady practice for partnerships that want to keep growing.',
       bullets: [
         'Crucial conversations skill-building',
