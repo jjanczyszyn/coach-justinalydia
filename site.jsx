@@ -239,11 +239,7 @@ function About() {
   return (
     <section data-sec="about" id="about" className="pad about-grid" style={{ maxWidth: 1280, margin: '0 auto' }}>
       <div className="about-sticky">
-        <Photo src={PHOTOS.yellow} ratio="3 / 4" position="center 30%" label="Justina, candid" />
-        <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          <Photo src={PHOTOS.hands} ratio="1 / 1" position="center 40%" />
-          <Photo src={PHOTOS.close} ratio="1 / 1" position="center 40%" />
-        </div>
+        <Photo src={PHOTOS.yellow} ratio="1 / 1" position="center 28%" label="Justina, candid" />
       </div>
       <div>
         <div className="eyebrow">About</div>
