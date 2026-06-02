@@ -90,48 +90,79 @@ const CONTENT = {
       ],
       featured: true,
     },
-    {
-      tag: 'Couples crisis reset',
-      name: '2-hour couples reset',
-      len: '2 hours · same-day available',
-      note: 'High-heat support for couples stuck in the same fight. You leave with deeper understanding, one clear decision, and momentum.',
-      bullets: [
-        'Structured turns and clean language mirrors',
-        'Nervous system reset in the room',
-        'One written agreement you can keep using',
-      ],
-    },
-    {
-      tag: 'Couples coaching',
-      name: 'Couples coaching',
-      len: 'Ongoing',
-      note: 'Crucial conversations, authentic relating, and breathwork as a steady practice for partnerships that want to keep growing.',
-      bullets: [
-        'Crucial conversations skill-building',
-        'Authentic relating practices',
-        'Co-regulation and breathwork',
-      ],
-    },
   ],
 
   couples: {
-    eyebrow: 'Couples crisis reset',
-    h2: 'Stuck in the same fight?',
-    lead: 'When you are stuck in the same fight, you do not need theory. You need a skilled third nervous system that can regulate the room, translate what you actually mean, and land an agreement you both believe in. I support couples during high heat conversations so you leave with deeper understanding, one clear decision, and momentum.',
-    sessionTitle: 'What we do in session',
-    sessionItems: [
-      '2 hour minimum. Same day support for urgent situations.',
-      'In person in San Francisco or on Zoom.',
-      'Structured turns, nervous system reset, clean language mirrors, and decision design.',
-      'Somatic congruence tracking plus a crisp psycholinguistic read of what is unsaid.',
-      'One written agreement and a check in ritual you can keep using.',
-    ],
-    forYouTitle: 'This is for you if',
-    forYouItems: [
-      'You care about the relationship and want relief now.',
-      'The loop keeps repeating and talks keep stalling.',
-      'You want outcomes, not circles.',
-    ],
+    eyebrow: 'For couples',
+    h2Lead: 'Turning toward',
+    h2Accent: 'each other.',
+    lead: 'Two ways in, depending on where you are. A facilitated session to feel close again when life has buried the connection, and a crisis reset for when you are stuck in the same fight and need relief now.',
+
+    presence: {
+      tag: 'Connection & presence',
+      name: 'The Art of Turning Toward Each Other',
+      tagline: 'You already love each other. This is about being present enough to feel it.',
+      intro: [
+        'Most of the time you talk about things. The schedule, the kids, who is picking up what. Useful, necessary, and a thousand miles from each other.',
+        'The closeness is still there. It just gets buried under the running of a life, and connection becomes something you assume rather than something you feel.',
+        'This is a facilitated session built around presence rather than problem-solving. Not therapy, not crisis work. A structured space to practice the one thing that keeps a relationship alive: being genuinely present with each other, and saying what is true in the moment. Most couples leave with a skill they keep using long after they go home.',
+      ],
+      arcTitle: 'What happens',
+      flow: [
+        'Arrive as you are. Together I will lead you into a space of relaxation, embodied connection, and learning, paced gently to the energy in the room.',
+        'You will pick up simple, durable tools for deeper communication: the kind that consistently bring you back into intimate connection, again and again.',
+        'And together we plant a seed in the garden of your connection, one that keeps growing and nourishing you long after you leave the room.',
+      ],
+      fitTitle: 'Who it is for',
+      fit: 'This is for couples who are basically solid and want to feel more connected. Partners slipping into roommate or parenting mode who miss each other. People curious about presence, somatics, and authentic relating, who would rather build intimacy on purpose than wait to stumble into it.',
+      notFitTitle: 'Not a fit for',
+      notFit: 'Couples in acute crisis or considering separation, who are better served by a licensed couples therapist, or anyone looking for advice and a verdict on who is right. If you are unsure whether it fits, just ask. An honest no is part of the work.',
+      faqTitle: 'Quick answers',
+      faqs: [
+        {
+          q: 'Is this couples therapy?',
+          a: 'No. Connection and presence work, not clinical treatment. If you need therapy, I will happily point you toward it.',
+        },
+        {
+          q: 'Do we need to be good at this already?',
+          a: 'Not at all. The relational level is hard for everyone. The point is to practice it with support.',
+        },
+        {
+          q: 'Is the touch practice required, or sexual?',
+          a: 'It is optional and not sexual. It is about attuned, consensual care. You set every boundary and can opt out completely.',
+        },
+        {
+          q: 'What if we get emotional?',
+          a: 'Welcome. Tears, laughter, awkwardness, and silence all belong here.',
+        },
+      ],
+      details: [
+        { label: 'Length', val: 'About 90 minutes' },
+        { label: 'Format', val: 'In person or remote' },
+        { label: 'Location', val: 'San Francisco or online' },
+      ],
+      cta: 'Reach out',
+    },
+
+    crisis: {
+      tag: 'Couples crisis reset',
+      name: 'Stuck in the same fight?',
+      lead: 'When you are stuck in the same fight, you do not need theory. You need a skilled third nervous system that can regulate the room, translate what you actually mean, and land an agreement you both believe in. I support couples during high heat conversations so you leave with deeper understanding, one clear decision, and momentum.',
+      sessionTitle: 'What we do in session',
+      sessionItems: [
+        '2 hour minimum. Same day support for urgent situations.',
+        'In person in San Francisco or on Zoom.',
+        'Structured turns, nervous system reset, clean language mirrors, and decision design.',
+        'Somatic congruence tracking plus a crisp psycholinguistic read of what is unsaid.',
+        'One written agreement and a check in ritual you can keep using.',
+      ],
+      forYouTitle: 'This is for you if',
+      forYouItems: [
+        'You care about the relationship and want relief now.',
+        'The loop keeps repeating and talks keep stalling.',
+        'You want outcomes, not circles.',
+      ],
+    },
   },
 
   testimonials: [
@@ -146,6 +177,14 @@ const CONTENT = {
     {
       q: 'Justina is a relational superwoman! Through her deep empathy and keen somatic observations, she helped me and my partner recognize the unspoken patterns in our relationship. Her guidance in emotional regulation gave us the tools to navigate tough conversations with more clarity, safety, and connection. We now feel more attuned to each other than ever, fostering a relationship rooted in understanding and growth.',
       by: 'Amelie',
+    },
+    {
+      q: 'Justina helped me navigate interpersonal conflicts, find emotional clarity and develop strategies for future social interactions. All in an atmosphere of empathy, respect and connection. Highly recommend!',
+      by: 'Krzysztof',
+    },
+    {
+      q: "I highly recommend sessions with Justina! She helped me work through challenges in my business, release emotional blocks I didn't even realize were holding me back, and taught me how to truly experience life again. She has this way of asking the right questions that make everything click, and she never pushes her own answers on you. A few months in, I feel more confident and clear, both in my business and within myself. If you're on the fence about coaching, just talk to Justina. One of the best decisions I've made.",
+      by: 'Triplearchangel',
     },
   ],
 

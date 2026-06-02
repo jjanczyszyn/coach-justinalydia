@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#1c140e"/>
+  <!-- lotus: symmetric petals fanned around a base pivot, three copper tones for depth -->
+  <g>
+    <!-- outer petals -->
+    <g fill="#a85f35">
+      <path d="M16 26 C 12.5 22 12 16 16 11 C 20 16 19.5 22 16 26 Z" transform="rotate(52 16 26)"/>
+      <path d="M16 26 C 12.5 22 12 16 16 11 C 20 16 19.5 22 16 26 Z" transform="rotate(-52 16 26)"/>
+    </g>
+    <!-- inner petals -->
+    <g fill="#c8763f">
+      <path d="M16 26 C 11.5 20 11.5 13 16 7 C 20.5 13 20.5 20 16 26 Z" transform="rotate(25 16 26)"/>
+      <path d="M16 26 C 11.5 20 11.5 13 16 7 C 20.5 13 20.5 20 16 26 Z" transform="rotate(-25 16 26)"/>
+    </g>
+    <!-- center petal -->
+    <path d="M16 26 C 11.5 20 11.5 13 16 7 C 20.5 13 20.5 20 16 26 Z" fill="#e7a063"/>
+  </g>
+</svg>

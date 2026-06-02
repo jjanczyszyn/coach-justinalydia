@@ -104,6 +104,31 @@ function Site() {
         .couples { background: ${T.ink}; color: ${T.page}; }
         .couples-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
 
+        .coffer { padding-top: 64px; margin-top: 64px; border-top: 1px solid oklch(34% 0.02 55); }
+        .coffer-name { font-family: ${T.serif}; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -0.02em; margin: 12px 0 0; }
+        .coffer-tagline { font-family: ${T.serif}; font-style: italic; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; color: ${T.glow}; margin: 18px 0 0; max-width: 640px; }
+        .coffer-body { font-size: 17px; line-height: 1.7; color: oklch(85% 0.012 70); font-weight: 300; max-width: 720px; margin: 22px 0 0; }
+
+        .coffer-flow { margin-top: 56px; padding-top: 36px; border-top: 1px solid oklch(34% 0.02 55); }
+        .coffer-flow-line { font-family: ${T.serif}; font-size: clamp(20px, 2.3vw, 26px); font-style: italic; line-height: 1.4; letter-spacing: -0.01em; color: oklch(90% 0.02 75); max-width: 860px; margin: 0 0 18px; }
+        .coffer-flow-line:last-child { margin-bottom: 0; color: ${T.glow}; }
+
+        .coffer-2col { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; margin-top: 56px; align-items: start; }
+        .coffer-block-title { font-family: ${T.mono}; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: ${T.glow}; margin-bottom: 20px; }
+
+        .fit-card { padding-top: 16px; border-top: 1px solid oklch(32% 0.02 55); }
+        .fit-card + .fit-card { margin-top: 28px; }
+        .fit-card p { font-size: 15.5px; line-height: 1.65; color: oklch(84% 0.012 70); font-weight: 300; margin: 0; }
+
+        .faq { display: grid; gap: 0; margin-top: 20px; }
+        .faq-item { padding: 16px 0; border-top: 1px solid oklch(32% 0.02 55); }
+        .faq-q { font-family: ${T.serif}; font-size: 18px; font-style: italic; letter-spacing: -0.01em; color: ${T.page}; margin: 0 0 6px; }
+        .faq-a { font-size: 14.5px; line-height: 1.6; color: oklch(80% 0.012 70); font-weight: 300; margin: 0; }
+
+        .coffer-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin-top: 48px; padding-top: 28px; border-top: 1px solid oklch(34% 0.02 55); }
+        .cdetails { display: flex; flex-wrap: wrap; gap: 40px; }
+        .cdetail-val { font-family: ${T.serif}; font-size: 19px; margin-top: 4px; color: ${T.page}; }
+
         .testimonial-q { font-size: clamp(26px, 3.2vw, 38px); }
 
         .footer-cta { font-size: 52px; }
@@ -139,6 +164,9 @@ function Site() {
           .offer.featured { padding: 28px 18px; }
 
           .couples-grid { grid-template-columns: 1fr; gap: 32px; }
+          .coffer { padding-top: 48px; margin-top: 48px; }
+          .coffer-2col { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+          .cdetails { gap: 28px; }
 
           .footer-cta { font-size: 36px; }
         }
@@ -361,7 +389,7 @@ function Offerings({ onBook }) {
           fontFamily: T.serif, fontWeight: 400, fontSize: 'clamp(36px, 5vw, 52px)',
           lineHeight: 1.05, letterSpacing: '-0.02em', margin: '10px 0 0',
         }}>
-          Four ways to <span style={{ fontStyle: 'italic', color: T.accentInk }}>work together</span>.
+          Two ways to <span style={{ fontStyle: 'italic', color: T.accentInk }}>work together</span>.
         </h2>
       </div>
       <div className="offer-grid">
@@ -391,6 +419,8 @@ function Offerings({ onBook }) {
 
 function Couples({ onBook }) {
   const c = CONTENT.couples;
+  const p = c.presence;
+  const cr = c.crisis;
   return (
     <section data-sec="couples" id="couples" data-nav-theme="dark" className="couples">
       <div className="pad" style={{ maxWidth: 1180, margin: '0 auto' }}>
@@ -399,36 +429,94 @@ function Couples({ onBook }) {
           fontFamily: T.serif, fontWeight: 400, fontSize: 'clamp(34px, 4.5vw, 48px)',
           lineHeight: 1.05, letterSpacing: '-0.02em', margin: '12px 0 32px',
         }}>
-          {c.h2}
+          {c.h2Lead} <span style={{ fontStyle: 'italic', color: T.glow }}>{c.h2Accent}</span>
         </h2>
-        <p style={{ fontSize: 18, lineHeight: 1.7, color: 'oklch(85% 0.012 70)', fontWeight: 300, maxWidth: 760, margin: '0 0 64px' }}>
+        <p style={{ fontSize: 18, lineHeight: 1.7, color: 'oklch(85% 0.012 70)', fontWeight: 300, maxWidth: 760, margin: 0 }}>
           {c.lead}
         </p>
 
-        <div className="couples-grid">
-          <div>
-            <div className="eyebrow" style={{ color: T.glow, marginBottom: 18 }}>{c.sessionTitle}</div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 14 }}>
-              {c.sessionItems.map((it, i) => (
-                <li key={i} style={{ display: 'flex', gap: 14, fontSize: 16, lineHeight: 1.6, color: 'oklch(86% 0.012 70)', fontWeight: 300, paddingTop: 14, borderTop: '1px solid oklch(32% 0.02 55)' }}>
-                  <span style={{ fontFamily: T.mono, fontSize: 11, color: T.glow, marginTop: 4, flexShrink: 0, letterSpacing: '0.1em' }}>{String(i + 1).padStart(2, '0')}</span>
-                  <span>{it}</span>
-                </li>
-              ))}
-            </ul>
+        {/* Offering 1 — The Art of Turning Toward Each Other */}
+        <div className="coffer">
+          <div className="eyebrow" style={{ color: 'oklch(72% 0.02 70)' }}>{p.tag}</div>
+          <h3 className="coffer-name">{p.name}</h3>
+          <p className="coffer-tagline">{p.tagline}</p>
+          {p.intro.map((para, i) => (
+            <p key={i} className="coffer-body">{para}</p>
+          ))}
+
+          <div className="coffer-flow">
+            <div className="coffer-block-title">{p.arcTitle}</div>
+            {p.flow.map((para, i) => (
+              <p key={i} className="coffer-flow-line">{para}</p>
+            ))}
           </div>
-          <div>
-            <div className="eyebrow" style={{ color: T.glow, marginBottom: 18 }}>{c.forYouTitle}</div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 14 }}>
-              {c.forYouItems.map((it, i) => (
-                <li key={i} style={{ fontSize: 18, lineHeight: 1.55, color: T.page, fontFamily: T.serif, fontStyle: 'italic', paddingTop: 14, borderTop: '1px solid oklch(32% 0.02 55)', letterSpacing: '-0.005em' }}>
-                  {it}
-                </li>
+
+          <div className="coffer-2col">
+            <div>
+              <div className="coffer-block-title">{p.fitTitle}</div>
+              <div className="fit-card"><p>{p.fit}</p></div>
+              <div className="fit-card">
+                <div className="eyebrow" style={{ color: T.inkFaint, marginBottom: 8 }}>{p.notFitTitle}</div>
+                <p>{p.notFit}</p>
+              </div>
+            </div>
+            <div>
+              <div className="coffer-block-title">{p.faqTitle}</div>
+              <div className="faq">
+                {p.faqs.map((f, i) => (
+                  <div key={i} className="faq-item">
+                    <div className="faq-q">{f.q}</div>
+                    <p className="faq-a">{f.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="coffer-foot">
+            <div className="cdetails">
+              {p.details.map((d, i) => (
+                <div key={i}>
+                  <div className="eyebrow" style={{ color: 'oklch(72% 0.02 70)' }}>{d.label}</div>
+                  <div className="cdetail-val">{d.val}</div>
+                </div>
               ))}
-            </ul>
-            <button className="btn copper" onClick={onBook} style={{ marginTop: 36 }}>
-              Book a couples reset
-            </button>
+            </div>
+            <button className="btn copper" onClick={onBook}>{p.cta}</button>
+          </div>
+        </div>
+
+        {/* Offering 2 — Couples crisis reset */}
+        <div className="coffer">
+          <div className="eyebrow" style={{ color: 'oklch(72% 0.02 70)' }}>{cr.tag}</div>
+          <h3 className="coffer-name">{cr.name}</h3>
+          <p className="coffer-body">{cr.lead}</p>
+
+          <div className="couples-grid" style={{ marginTop: 48 }}>
+            <div>
+              <div className="coffer-block-title">{cr.sessionTitle}</div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 14 }}>
+                {cr.sessionItems.map((it, i) => (
+                  <li key={i} style={{ display: 'flex', gap: 14, fontSize: 16, lineHeight: 1.6, color: 'oklch(86% 0.012 70)', fontWeight: 300, paddingTop: 14, borderTop: '1px solid oklch(32% 0.02 55)' }}>
+                    <span style={{ fontFamily: T.mono, fontSize: 11, color: T.glow, marginTop: 4, flexShrink: 0, letterSpacing: '0.1em' }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div className="coffer-block-title">{cr.forYouTitle}</div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 14 }}>
+                {cr.forYouItems.map((it, i) => (
+                  <li key={i} style={{ fontSize: 18, lineHeight: 1.55, color: T.page, fontFamily: T.serif, fontStyle: 'italic', paddingTop: 14, borderTop: '1px solid oklch(32% 0.02 55)', letterSpacing: '-0.005em' }}>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              <button className="btn copper" onClick={onBook} style={{ marginTop: 36 }}>
+                Book a couples reset
+              </button>
+            </div>
           </div>
         </div>
       </div>
