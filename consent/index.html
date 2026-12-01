@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="referrer" content="no-referrer" />
+<title>Forms · Justina Lydia</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: oklch(97% 0.008 75); --paper: oklch(98.5% 0.005 80); --ink: oklch(22% 0.012 55);
+    --soft: oklch(42% 0.012 55); --faint: oklch(62% 0.015 60); --line: oklch(88% 0.012 70);
+    --accent: oklch(62% 0.13 50); --accent-ink: oklch(38% 0.09 45); --warn: oklch(93% 0.04 60);
+    --error: oklch(50% 0.16 30);
+    --serif: 'EB Garamond', 'Iowan Old Style', Georgia, serif; --sans: 'Work Sans', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--page); color: var(--ink); font: 300 17px/1.6 var(--sans); }
+  header { max-width: 720px; margin: 0 auto; padding: 22px 20px 0; display: flex; justify-content: space-between; align-items: baseline; }
+  header a.home { font: 500 20px var(--serif); color: var(--ink); text-decoration: none; }
+  header .step { font-size: 14px; color: var(--faint); }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 20px 80px; }
+  h1 { font: 400 clamp(32px, 6vw, 44px)/1.1 var(--serif); margin: 28px 0 10px; letter-spacing: -0.01em; }
+  .lede { font-size: 19px; color: var(--soft); margin: 0 0 28px; }
+  h2 { font: 500 24px/1.25 var(--serif); margin: 36px 0 10px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; } li { margin: 0 0 6px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 8px; margin: 36px 0 0; }
+  .card > h2:first-child { margin-top: 0; }
+  .q { margin: 0 0 24px; border: 0; padding: 0; min-width: 0; }
+  .q > label.lbl, .q > legend { display: block; font-weight: 500; margin: 0 0 6px; padding: 0; }
+  .req { color: var(--accent); }
+  .help { font-size: 14px; color: var(--faint); margin: -2px 0 8px; }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%; font: 400 17px var(--sans); color: var(--ink); background: #fff;
+    border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+  .opt input { margin: 5px 0 0; width: 18px; height: 18px; accent-color: var(--accent-ink); flex: none; }
+  .grid-row { border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; }
+  .grid-row:last-child { border-bottom: 1px solid var(--line); }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pills label { position: relative; }
+  .pills input { position: absolute; opacity: 0; inset: 0; }
+  .pills span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: #fff; cursor: pointer; white-space: nowrap; }
+  .pills input:checked + span { background: var(--accent-ink); color: #fff; border-color: var(--accent-ink); }
+  .pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 560px) { .grid-row { grid-template-columns: 1fr; } }
+  .err { color: var(--error); font-size: 14px; margin: 6px 0 0; }
+  .q.bad input[type=text], .q.bad input[type=email], .q.bad input[type=tel], .q.bad textarea { border-color: var(--error); }
+  .sign { font: italic 400 24px var(--serif) !important; }
+  .meta { font-size: 14px; color: var(--faint); }
+  button { font: 500 17px var(--sans); background: var(--ink); color: var(--page); border: 0; border-radius: 999px; padding: 14px 28px; cursor: pointer; margin: 8px 0 20px; }
+  button:hover { background: var(--accent-ink); }
+  button[disabled] { opacity: .6; cursor: wait; }
+  .note { background: var(--warn); border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .center { text-align: center; padding-top: 12vh; }
+  footer { max-width: 720px; margin: 0 auto; padding: 0 20px 40px; font-size: 14px; color: var(--faint); }
+  footer a { color: var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="/">Justina Lydia</a>
+  <span class="step" id="step"></span>
+</header>
+<main id="app" aria-live="polite"><p class="center meta">Loading…</p></main>
+<footer>Questions? <a href="mailto:hello@justinalydia.com">hello@justinalydia.com</a></footer>
+
+<script>
+(() => {
+  const API = 'https://hip-robin-977.convex.site';
+  const app = document.getElementById('app');
+  const step = document.getElementById('step');
+  const key = decodeURIComponent(location.hash.slice(1)).trim();
+  let forms = [], idx = 0, email = '';
+
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === false || v == null) continue;
+      if (k === 'class') el.className = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'text') el.textContent = v; else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null) el.append(c);
+    return el;
+  };
+
+  function invalid() {
+    step.textContent = '';
+    app.replaceChildren(h('div', { class: 'center' },
+      h('h1', { text: 'This link is not valid' }),
+      h('p', { class: 'lede', text: 'Please check you copied the whole link, or ask Justina for a new one.' })));
+  }
+
+  async function load() {
+    if (!key) return invalid();
+    try {
+      const r = await fetch(`${API}/forms?key=${encodeURIComponent(key)}`);
+      if (!r.ok) return invalid();
+      forms = (await r.json()).forms || [];
+      if (!forms.length) return invalid();
+      render();
+    } catch { app.replaceChildren(h('p', { class: 'center', text: 'Could not load the form. Check your connection and refresh.' })); }
+  }
+
+  const id = (q, x = '') => `f-${q.id}${x ? '-' + x : ''}`;
+
+  function question(q, prefill) {
+    const req = q.required ? h('span', { class: 'req', 'aria-hidden': 'true' }, ' *') : null;
+    const help = q.help ? h('p', { class: 'help', id: id(q, 'help'), text: q.help }) : null;
+    const err = h('p', { class: 'err', id: id(q, 'err'), hidden: true });
+    if (['text', 'email', 'tel', 'textarea'].includes(q.type)) {
+      const input = q.type === 'textarea'
+        ? h('textarea', { id: id(q), name: q.id, 'aria-describedby': help ? id(q, 'help') : null })
+        : h('input', { id: id(q), name: q.id, type: q.type, autocomplete: q.autocomplete || null, required: !!q.required, 'aria-describedby': help ? id(q, 'help') : null });
+      if (prefill[q.id]) input.value = prefill[q.id];
+      return h('div', { class: 'q', 'data-q': q.id }, h('label', { class: 'lbl', for: id(q) }, q.label, req), help, input, err);
+    }
+    if (q.type === 'radio' || q.type === 'checks') {
+      const type = q.type === 'radio' ? 'radio' : 'checkbox';
+      const opts = q.options.map((o) => {
+        const input = h('input', { type, name: q.id, value: o.value });
+        if (q.type === 'checks' && q.none) input.addEventListener('change', () => {
+          const all = app.querySelectorAll(`input[name="${q.id}"]`);
+          if (input.checked) all.forEach((x) => { if (x !== input && (o.value === q.none || x.value === q.none)) x.checked = false; });
+        });
+        return h('label', { class: 'opt' }, input, h('span', { text: o.label }));
+      });
+      return h('fieldset', { class: 'q', 'data-q': q.id }, h('legend', {}, q.label, req), help, opts, err);
+    }
+    if (q.type === 'grid') {
+      const rows = q.rows.map((r) => h('div', { class: 'grid-row', role: 'radiogroup', 'aria-label': r.label },
+        h('span', { text: r.label }),
+        h('div', { class: 'pills' }, q.columns.map((c) => h('label', {}, h('input', { type: 'radio', name: `${q.id}.${r.value}`, value: c.value }), h('span', { text: c.label }))))));
+      return h('fieldset', { class: 'q', 'data-q': q.id }, h('legend', {}, q.label, req), help, rows, err);
+    }
+    if (q.type === 'ack') {
+      return h('div', { class: 'q', 'data-q': q.id }, h('label', { class: 'opt' }, h('input', { type: 'checkbox', name: q.id }), h('span', {}, h('b', { text: q.label + ': ' }), q.text)), err);
+    }
+  }
+
+  function collect(form) {
+    const a = {};
+    for (const q of form.questions) {
+      if (['text', 'email', 'tel', 'textarea'].includes(q.type)) a[q.id] = app.querySelector(`[name="${q.id}"]`).value;
+      else if (q.type === 'radio') a[q.id] = app.querySelector(`input[name="${q.id}"]:checked`)?.value;
+      else if (q.type === 'checks') a[q.id] = [...app.querySelectorAll(`input[name="${q.id}"]:checked`)].map((x) => x.value);
+      else if (q.type === 'ack') a[q.id] = app.querySelector(`input[name="${q.id}"]`).checked;
+      else if (q.type === 'grid') {
+        const g = {};
+        for (const r of q.rows) { const v = app.querySelector(`input[name="${q.id}.${r.value}"]:checked`)?.value; if (v) g[r.value] = v; }
+        a[q.id] = Object.keys(g).length ? g : undefined;
+      }
+    }
+    return a;
+  }
+
+  function showErrors(errors) {
+    app.querySelectorAll('.err').forEach((e) => { e.hidden = true; e.textContent = ''; });
+    app.querySelectorAll('.q.bad').forEach((e) => e.classList.remove('bad'));
+    let first = null;
+    for (const [k, msg] of Object.entries(errors)) {
+      const box = app.querySelector(`[data-q="${k}"]`);
+      const err = box?.querySelector('.err') || document.getElementById('form-err');
+      if (box) box.classList.add('bad');
+      err.textContent = msg; err.hidden = false;
+      first ??= box || err;
+    }
+    first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function render() {
+    const form = forms[idx];
+    step.textContent = forms.length > 1 ? `Form ${idx + 1} of ${forms.length}` : '';
+    document.title = `${form.title} · Justina Lydia`;
+    const prefill = idx > 0 ? (window.__carry || {}) : {};
+
+    const sections = form.sections.map((s) => h('section', {},
+      h('h2', { text: s.heading }),
+      (s.paras || []).map((p) => h('p', { text: p })),
+      s.list ? h('ul', {}, s.list.map((x) => h('li', { text: x }))) : null,
+      (s.after || []).map((p) => h('p', { text: p }))));
+
+    const today = new Date().toLocaleDateString('en-US', { dateStyle: 'long' });
+    const sign = h('div', { class: 'q', 'data-q': 'signature' },
+      h('label', { class: 'lbl', for: 'f-signature' }, 'Signature: type your full legal name', h('span', { class: 'req' }, ' *')),
+      h('p', { class: 'help', text: form.signature }),
+      h('input', { id: 'f-signature', name: 'signature', type: 'text', class: 'sign', autocomplete: 'off', required: true }),
+      h('p', { class: 'meta', text: `Date: ${today}` }),
+      h('p', { class: 'err', hidden: true }));
+    const agree = h('div', { class: 'q', 'data-q': 'agreed' },
+      h('label', { class: 'opt' }, h('input', { type: 'checkbox', name: 'agreed' }), h('span', { text: 'I agree that typing my name above is my electronic signature, with the same effect as signing by hand.' })),
+      h('p', { class: 'err', hidden: true }));
+    const copy = h('label', { class: 'opt' }, h('input', { type: 'checkbox', name: 'copy', checked: true }), h('span', { text: 'Email me a copy of what I signed.' }));
+    const hp = h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', {}, 'Website', h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off' })));
+    const btn = h('button', { type: 'submit', text: forms.length > 1 && idx < forms.length - 1 ? 'Sign and continue' : 'Sign and send' });
+    const formErr = h('p', { class: 'err', id: 'form-err', hidden: true });
+
+    const el = h('form', { novalidate: true, onsubmit: async (e) => {
+      e.preventDefault();
+      const answers = collect(form);
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await fetch(`${API}/submit`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+          key, form: form.slug, answers,
+          signature: app.querySelector('[name=signature]').value,
+          agreed: app.querySelector('[name=agreed]').checked,
+          copy: app.querySelector('[name=copy]').checked,
+          website: app.querySelector('[name=website]').value,
+        }) });
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || !res.ok) { showErrors(res.errors || { form: 'Something went wrong. Please try again.' }); return; }
+        window.__carry = Object.fromEntries(['legalName', 'preferredName', 'email', 'phone', 'emergencyName', 'emergencyPhone'].filter((k) => answers[k]).map((k) => [k, answers[k]]));
+        done(res.note);
+      } catch { showErrors({ form: 'Could not send. Check your connection and try again.' }); }
+      finally { btn.disabled = false; btn.textContent = 'Sign and send'; }
+    } },
+      h('div', { class: 'card' }, h('h2', { text: 'Your answers' }), form.questions.map((q) => question(q, prefill))),
+      h('div', { class: 'card' }, h('h2', { text: 'Sign' }), sign, agree, copy, hp, formErr, btn));
+
+    app.replaceChildren(h('h1', { text: form.title }), h('p', { class: 'lede', text: form.lede }), ...sections, el);
+    scrollTo(0, 0);
+  }
+
+  function done(note) {
+    const more = idx < forms.length - 1;
+    const kids = [h('h1', { text: 'Thank you' }), h('p', { class: 'lede', text: more ? 'That one is signed. There is one more form.' : 'Your form is signed and sent to Justina.' })];
+    if (note) kids.push(h('p', { class: 'note', text: note }));
+    if (more) kids.push(h('button', { onclick: () => { idx++; render(); }, text: 'Continue to the next form' }));
+    app.replaceChildren(h('div', {}, kids));
+    scrollTo(0, 0);
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
