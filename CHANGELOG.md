@@ -2,6 +2,11 @@
 
 Dated entries; the site has no versioned releases. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 2026-12-02
+
+### Fixed
+- Opening a second consent link in the same browser tab now shows that link's forms instead of the previous ones. (#2)
+
 ## 2026-12-01
 
 ### Added
