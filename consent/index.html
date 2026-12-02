@@ -81,6 +81,8 @@
   const app = document.getElementById('app');
   const step = document.getElementById('step');
   const key = decodeURIComponent(location.hash.slice(1)).trim();
+  // A second link opened in the same tab only changes the #key: reload so it shows its own forms.
+  addEventListener('hashchange', () => location.reload());
   let forms = [], idx = 0, email = '';
 
   const h = (tag, attrs = {}, ...kids) => {
